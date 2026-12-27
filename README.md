@@ -8,7 +8,7 @@ Command-line interface for managing environment variables. Works with the Keyva 
 curl -fsSL https://raw.githubusercontent.com/seracreativo/keyva-cli/main/install.sh | bash
 ```
 
-That's it! The CLI installs to `/usr/local/bin/keyva`.
+That's it! `keyva` and the MCP server, `keyva-mcp`, install to `~/.local/bin`.
 
 ## Update
 
@@ -66,11 +66,12 @@ keyva var list --project "MyApp" --env "dev"
 # Set a variable
 keyva var set API_URL "https://api.example.com" --project "MyApp" --env "dev"
 
-# Set a secret (stored securely)
-keyva var set API_KEY "secret123" --project "MyApp" --env "dev" --secret
+# Set a secret: without a value it asks for it, so it stays out of your shell history
+keyva var set API_KEY --project "MyApp" --env "dev" --secret
 
-# Get a variable value
-keyva var get API_KEY --project "MyApp" --env "dev"
+# Get a variable value; a secret is printed only with --reveal
+keyva var get API_URL --project "MyApp" --env "dev"
+keyva var get API_KEY --project "MyApp" --env "dev" --reveal
 ```
 
 ### Export
